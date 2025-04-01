@@ -3,10 +3,11 @@ export class ButtonRace {
     constructor() {
 this.createButtonRace();
     }
-    createButtonRace () {
-        return elementCreate('button', {
+    public createButtonRace (): void {
+        const button = elementCreate('button', {
             classNames: ['button', 'button-race'],
             textContent: 'race',
         })
+        document.body.appendChild(button);
     }
 }

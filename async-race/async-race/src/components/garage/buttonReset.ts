@@ -3,10 +3,11 @@ export class ButtonReset {
     constructor() {
 this.createButtonReset();
     }
-    createButtonReset () {
-        return elementCreate('button', {
+    public createButtonReset (): void {
+        const button = elementCreate('button', {
             classNames: ['button', 'button-reset'],
-            textContent: 'race',
+            textContent: 'reset',
         })
+        document.body.appendChild(button);
     }
 }

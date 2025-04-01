@@ -3,10 +3,11 @@ export class ButtonGenerate {
     constructor() {
 this.createButtonGenerate();
     }
-    createButtonGenerate () {
-        return elementCreate('button', {
+    public createButtonGenerate (): void {
+        const button = elementCreate('button', {
             classNames: ['button', 'button-generate'],
             textContent: 'generate cars',
         })
+        document.body.appendChild(button)
     }
 }
