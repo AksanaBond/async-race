@@ -64,3 +64,39 @@ button:focus-visible {
 span {
     display: inline-block;
 }
+.button_wrapper_car {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+    width: 20rem;
+}
+.button_car {
+    padding: 0.2em;
+    margin-right: 0;
+}
+.button_start {
+    border-radius: 50%;
+    background-color: rgb(53, 195, 101);
+}
+.button_stop {
+    border-radius: 50%;
+    background-color: rgb(165, 42, 42);
+}
+.car_name {
+    width: 11rem;
+    padding: 0.3rem;
+    margin: 0;
+}
+.car_image {
+    width: 4rem;
+}
+.wrapper_car {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px dashed;
+}
+.flag_image {
+    width: 2rem;
+    padding-right: 1rem;
+}
