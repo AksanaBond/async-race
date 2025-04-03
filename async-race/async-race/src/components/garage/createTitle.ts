@@ -1,7 +1,8 @@
 import { elementCreate } from "../../utils/createElement";
 export class CreateTitle {
+    private numberOfCarsSpan: HTMLSpanElement;
     constructor() {
-        this.createmain();
+        this.numberOfCarsSpan = this.createNumberOfCarElement();
         this.createTitle();
     }
     createmain() {
@@ -15,11 +16,16 @@ export class CreateTitle {
             textContent: 'Garage ',
         })
     }
-    public createNumberOfCar(): HTMLSpanElement {
+    private createNumberOfCarElement(): HTMLSpanElement {
         return elementCreate('span', {
             classNames: ['title_number-of-cars'],
-            textContent: '(200)',
+            textContent: '(...)',
         })
+    }
+    public updateCarCount (count: number): void {
+        if (this.numberOfCarsSpan) {
+            this.numberOfCarsSpan.textContent = `(${count})`;
+        }
     }
     private createPageTitle (): HTMLParagraphElement {
         return elementCreate ('p', {
@@ -37,9 +43,10 @@ export class CreateTitle {
         const header = this.createHeader();
         const pageTitle = this.createPageTitle()
         document.body.appendChild(header);
-        header.appendChild(this.createNumberOfCar());
+        header.appendChild(this.numberOfCarsSpan);
         document.body.appendChild(pageTitle);
         pageTitle.appendChild(this.createPageTitleNumber());
+        document.body.appendChild(this.createmain());
      }
 
 }
