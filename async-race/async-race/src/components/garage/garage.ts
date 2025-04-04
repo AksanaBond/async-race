@@ -1,7 +1,7 @@
 import { elementCreate } from '../../utils/createElement';
-import car from '../../assets/309542.svg';
+import {car} from '../../assets/309542.ts';
 import flag from '../../assets/flag.svg';
-export function createCarComponent(name: string): HTMLDivElement {
+export function createCarComponent(name: string, color: string): HTMLDivElement {
     function createComponentCar(): HTMLDivElement {
         return elementCreate('div', {
             classNames: ['car_component'],
@@ -67,13 +67,22 @@ export function createCarComponent(name: string): HTMLDivElement {
     }
 
     function createCar(): HTMLDivElement {
-        const carImg = elementCreate('img', {
+        /*const carImg = elementCreate('img', {
             classNames: ['car_image'],
             attributes: {
                 src: car,
                 alt: 'Car SVG',
             },
-        }) as HTMLImageElement;
+        }) as HTMLImageElement; */
+        const svgCode = `${car}`;
+        const parser = new DOMParser();
+        const svgDocument = parser.parseFromString(svgCode, 'image/svg+xml');
+        const svgElement = svgDocument.documentElement;
+        const g = svgElement.firstElementChild;
+        if(g) {
+            g.setAttribute('fill', color);
+        }
+
         const flagImg = elementCreate('img', {
             classNames: ['flag_image'],
             attributes: {
@@ -85,7 +94,7 @@ export function createCarComponent(name: string): HTMLDivElement {
             classNames: ['wrapper_car'],
         });
         if (wrapper) {
-            wrapper.appendChild(carImg);
+            wrapper.appendChild(svgElement);
             wrapper.appendChild(flagImg);
         }
         return wrapper;

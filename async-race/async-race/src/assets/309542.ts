@@ -1,12 +1,6 @@
-<?xml version="1.0" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
- "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg"
- width="1280.000000pt" height="640.000000pt" viewBox="0 0 1280.000000 640.000000"
+export const car = `<svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ width="80px" height="40px" viewBox="0 0 1280.000000 640.000000"
  preserveAspectRatio="xMidYMid meet">
-<metadata>
-Created by potrace 1.15, written by Peter Selinger 2001-2017
-</metadata>
 <g transform="translate(0.000000,640.000000) scale(0.100000,-0.100000)"
 fill="#000000" stroke="none">
 <path d="M4235 5299 c-410 -26 -906 -96 -1140 -160 -136 -37 -293 -92 -495
@@ -48,4 +42,4 @@ m3349 -375 c18 -21 16 -64 -4 -83 -15 -15 -46 -17 -251 -17 -256 0 -267 2
 -3 -137 -22 -200 -72 -231 -248 -403 -487 -476 -92 -28 -276 -25 -375 5 -300
 92 -501 361 -500 673 0 107 24 201 76 308 142 286 478 440 788 360z"/>
 </g>
-</svg>
+</svg>`;
