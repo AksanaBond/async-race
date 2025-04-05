@@ -1,7 +1,10 @@
 import { elementCreate } from "../../utils/createElement";
 export class ButtonReset {
     constructor() {
-this.createButtonReset();
+
+    }
+    render() {
+        this.createButtonReset();
     }
     public createButtonReset (): void {
         const button = elementCreate('button', {

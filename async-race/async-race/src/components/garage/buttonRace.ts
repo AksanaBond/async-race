@@ -1,7 +1,10 @@
 import { elementCreate } from "../../utils/createElement";
 export class ButtonRace {
     constructor() {
-this.createButtonRace();
+
+    }
+    render() {
+        this.createButtonRace();
     }
     public createButtonRace (): void {
         const button = elementCreate('button', {

@@ -2,6 +2,9 @@ import { elementCreate } from '../../utils/createElement';
 
 export class PageSwitcher {
     constructor() {
+
+    }
+    render() {
         this.appearButton();
     }
    private createbuttonToGarage() {

@@ -1,6 +1,9 @@
 import { elementCreate } from '../../utils/createElement';
 export class CreateUpdateCar {
     constructor() {
+
+    }
+    render() {
         this.appearWrapper();
     }
     public createWrapper(): HTMLDivElement {

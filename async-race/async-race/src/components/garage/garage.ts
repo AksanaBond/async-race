@@ -1,7 +1,11 @@
 import { elementCreate } from '../../utils/createElement';
-import {car} from '../../assets/309542.ts';
+import { car } from '../../assets/309542.ts';
 import flag from '../../assets/flag.svg';
-export function createCarComponent(name: string, color: string): HTMLDivElement {
+import { deleteCarFromServer } from '../Api/deleteCar.ts';
+interface CreateCarComponentOptions {
+    onCarDeleted?: (id: number) => Promise<void>;
+}
+export function createCarComponent(name: string, color: string, id: number, options?: CreateCarComponentOptions): HTMLDivElement {
     function createComponentCar(): HTMLDivElement {
         return elementCreate('div', {
             classNames: ['car_component'],
@@ -17,6 +21,7 @@ export function createCarComponent(name: string, color: string): HTMLDivElement 
         return elementCreate('button', {
             classNames: ['button', 'button_select', 'button_car'],
             textContent: 'select',
+            attributes: { 'data-car-id': `${id}` },
         });
     }
 
@@ -24,6 +29,7 @@ export function createCarComponent(name: string, color: string): HTMLDivElement 
         return elementCreate('button', {
             classNames: ['button', 'button_remove', 'button_car'],
             textContent: 'remove',
+            attributes: { 'data-car-id': `${id}` },
         });
     }
 
@@ -48,38 +54,49 @@ export function createCarComponent(name: string, color: string): HTMLDivElement 
         });
     }
 
-    function appearWrapper(): HTMLDivElement {
+    function appearWrapper(): void {
         const wrapper = createWrapper();
         const carComponent = createComponentCar();
+        const removeButton = createButtonRemove();
+        const selectButton = createButtonSelect();
+        const name = createNameCar();
+        const startButton = createButtonStart();
+        const stopButton = createButtonStop();
         const main = document.querySelector('.main');
-        if(main) {
+        if (main) {
             main.appendChild(carComponent);
         }
         carComponent.appendChild(wrapper);
-        wrapper.appendChild(createButtonSelect());
-        wrapper.appendChild(createButtonRemove());
-        wrapper.appendChild(createNameCar());
-        wrapper.appendChild(createButtonStart());
-        wrapper.appendChild(createButtonStop());
+        wrapper.appendChild(selectButton);
+        wrapper.appendChild(removeButton);
+        wrapper.appendChild(name);
+        wrapper.appendChild(startButton);
+        wrapper.appendChild(stopButton);
         const car = createCar();
         carComponent.appendChild(car);
-        return carComponent;
+        removeButton.addEventListener('click', async () => {
+            try {
+                await deleteCarFromServer(id);
+                console.log(`UI: Car ${id} deleted successfully via API function.`);
+                carComponent.remove();
+                // !!! Уведомляем App об удалении !!!
+                if (options?.onCarDeleted) {
+                    await options.onCarDeleted(id);
+                }
+            } catch (error) {
+                // Ловим ошибки, выброшенные из deleteCarFromServer
+                console.error(`UI: Failed to delete car ${id}:`, error);
+            }
+        });
     }
 
     function createCar(): HTMLDivElement {
-        /*const carImg = elementCreate('img', {
-            classNames: ['car_image'],
-            attributes: {
-                src: car,
-                alt: 'Car SVG',
-            },
-        }) as HTMLImageElement; */
         const svgCode = `${car}`;
         const parser = new DOMParser();
         const svgDocument = parser.parseFromString(svgCode, 'image/svg+xml');
         const svgElement = svgDocument.documentElement;
         const g = svgElement.firstElementChild;
-        if(g) {
+        if (g) {
             g.setAttribute('fill', color);
         }
 
@@ -99,5 +116,6 @@ export function createCarComponent(name: string, color: string): HTMLDivElement 
         }
         return wrapper;
     }
-    return appearWrapper();
+    appearWrapper();
+
 }

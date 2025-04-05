@@ -1,7 +1,11 @@
 import { elementCreate } from "../../utils/createElement";
+import { numberOfCars } from "../../utils/types";
 export class CreateTitle {
-    private numberOfCarsSpan: HTMLSpanElement;
+    private numberOfCarsSpan: HTMLSpanElement | null = null;
     constructor() {
+
+    }
+    render() {
         this.numberOfCarsSpan = this.createNumberOfCarElement();
         this.createTitle();
     }
@@ -43,7 +47,7 @@ export class CreateTitle {
         const header = this.createHeader();
         const pageTitle = this.createPageTitle()
         document.body.appendChild(header);
-        header.appendChild(this.numberOfCarsSpan);
+        header.appendChild(this.numberOfCarsSpan!);
         document.body.appendChild(pageTitle);
         pageTitle.appendChild(this.createPageTitleNumber());
         document.body.appendChild(this.createmain());
