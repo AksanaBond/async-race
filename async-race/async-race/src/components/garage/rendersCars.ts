@@ -1,12 +1,10 @@
 import { createCarComponent } from './garage';
 import { Car } from '../../utils/types';
+import { CreateTitle } from './createTitle';
 
- export function renderCars(cars: Car[], container: HTMLElement): void {
+export function renderCars(cars: Car[], container: HTMLElement, title: CreateTitle): void {
     container.innerHTML = '';
     cars.forEach((car) => {
-        const carElement = createCarComponent(car.name, car.color, car.id);
-        if (carElement) {
-             container.appendChild(carElement);
-        }
+        createCarComponent(car.name, car.color, car.id, title);
     });
- }
+}

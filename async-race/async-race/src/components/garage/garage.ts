@@ -4,7 +4,7 @@ import flag from '../../assets/flag.svg';
 import { deleteCarFromServer } from '../Api/deleteCar.ts';
 import { CreateTitle } from './createTitle.ts';
 
-export function createCarComponent(name: string, color: string, id: number, createTitle: CreateTitle): HTMLDivElement {
+export function createCarComponent(name: string, color: string, id: number, createTitle: CreateTitle): void {
     function createComponentCar(): HTMLDivElement {
         return elementCreate('div', {
             classNames: ['car_component'],

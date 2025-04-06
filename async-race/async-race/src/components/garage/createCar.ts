@@ -45,9 +45,7 @@ export class CreateCar {
         this.wrapper.appendChild(this.colorInput);
         this.wrapper.appendChild(this.submitButton);
     }
-    // Метод для добавления обработчика на кнопку
     private addSubmitListener(): void {
-        // Используем стрелочную функцию или .bind(this), чтобы сохранить контекст this
         this.submitButton.addEventListener('click', async () => {
             const carName = this.modelInput.value.trim();
             const carColor = this.colorInput.value;
@@ -56,7 +54,6 @@ export class CreateCar {
                 color: carColor,
             };
 
-            // Вызываем метод для отправки данных на сервер
             await createCarOnServer(carData, this.titleNumber);
             this.titleNumber.updateFromServer();
             this.modelInput.value = '';

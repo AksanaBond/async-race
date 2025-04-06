@@ -1,9 +1,9 @@
 import {Car} from '../../utils/types'
 import { urlGetCars } from '../../utils/types';
 
-export async function getCarsData(): Promise<Car[]> {
+export async function getCarsData(page: number): Promise<Car[]> {
   try {
-    const res = await fetch(urlGetCars);
+    const res = await fetch(urlGetCars + `?_page=${page}&_limit=7`);
     if (!res.ok) {
       throw new Error (`HTTP error! status: ${res.status}`);
     }

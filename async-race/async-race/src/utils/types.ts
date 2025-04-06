@@ -18,4 +18,3 @@ export interface CarData {
     name: string;
     color: string;
 }
-export let numberOfCars : number = 0;

@@ -21,12 +21,10 @@ export async function createCarOnServer(data: CarData, createTitle: CreateTitle)
             console.log('API: Car created successfully:', createdCar);
             createCarComponent(data.name, data.color, createdCar.id, createTitle);
 
-            return createdCar; // Возвращаем созданную машину
+            return createdCar;
         } else {
-            // Сервер вернул ошибку (статус не 2xx)
-            const errorText = await response.text(); // Попытка получить текст ошибки от сервера
+            const errorText = await response.text();
             console.error('API: Failed to create car:', response.status, response.statusText, errorText);
-            // Генерируем ошибку, чтобы ее можно было поймать в вызывающем коде
             throw new Error(`Server error: ${response.status} ${response.statusText}. ${errorText}`);
         }
     } catch (error) {
