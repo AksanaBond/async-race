@@ -2,10 +2,9 @@ import { elementCreate } from '../../utils/createElement';
 import { car } from '../../assets/309542.ts';
 import flag from '../../assets/flag.svg';
 import { deleteCarFromServer } from '../Api/deleteCar.ts';
-interface CreateCarComponentOptions {
-    onCarDeleted?: (id: number) => Promise<void>;
-}
-export function createCarComponent(name: string, color: string, id: number, options?: CreateCarComponentOptions): HTMLDivElement {
+import { CreateTitle } from './createTitle.ts';
+
+export function createCarComponent(name: string, color: string, id: number, createTitle: CreateTitle): HTMLDivElement {
     function createComponentCar(): HTMLDivElement {
         return elementCreate('div', {
             classNames: ['car_component'],
@@ -79,10 +78,8 @@ export function createCarComponent(name: string, color: string, id: number, opti
                 await deleteCarFromServer(id);
                 console.log(`UI: Car ${id} deleted successfully via API function.`);
                 carComponent.remove();
-                // !!! Уведомляем App об удалении !!!
-                if (options?.onCarDeleted) {
-                    await options.onCarDeleted(id);
-                }
+                await createTitle.updateFromServer()
+
             } catch (error) {
                 // Ловим ошибки, выброшенные из deleteCarFromServer
                 console.error(`UI: Failed to delete car ${id}:`, error);

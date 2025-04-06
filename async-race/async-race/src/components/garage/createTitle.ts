@@ -1,5 +1,6 @@
 import { elementCreate } from "../../utils/createElement";
 import { numberOfCars } from "../../utils/types";
+import { getTotalCarCount } from "../Api/getTotalCarNumber";
 export class CreateTitle {
     private numberOfCarsSpan: HTMLSpanElement | null = null;
     constructor() {
@@ -30,6 +31,10 @@ export class CreateTitle {
         if (this.numberOfCarsSpan) {
             this.numberOfCarsSpan.textContent = `(${count})`;
         }
+    }
+    public async updateFromServer() {
+ const totalCount = await getTotalCarCount();
+ this.updateCarCount(totalCount);
     }
     private createPageTitle (): HTMLParagraphElement {
         return elementCreate ('p', {

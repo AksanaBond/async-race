@@ -1,10 +1,10 @@
-import { CarData } from "../../utils/types";
-import { Car } from "../../utils/types";
-import { urlGetCars } from "../../utils/types";
-import { createCarComponent } from "../garage/garage";
+import { CarData } from '../../utils/types';
+import { Car } from '../../utils/types';
+import { urlGetCars } from '../../utils/types';
+import { CreateTitle } from '../garage/createTitle';
+import { createCarComponent } from '../garage/garage';
 
-export async function createCarOnServer (data: CarData): Promise<Car>{
-
+export async function createCarOnServer(data: CarData, createTitle: CreateTitle): Promise<Car> {
     console.log('Sending data via API function:', data);
 
     try {
@@ -13,14 +13,13 @@ export async function createCarOnServer (data: CarData): Promise<Car>{
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(data)
+            body: JSON.stringify(data),
         });
 
         if (response.ok) {
-
             const createdCar: Car = await response.json();
             console.log('API: Car created successfully:', createdCar);
-            createCarComponent(data.name, data.color, createdCar.id);
+            createCarComponent(data.name, data.color, createdCar.id, createTitle);
 
             return createdCar; // Возвращаем созданную машину
         } else {

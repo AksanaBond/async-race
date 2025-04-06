@@ -57,10 +57,10 @@ export class CreateCar {
             };
 
             // Вызываем метод для отправки данных на сервер
-            await createCarOnServer(carData);
+            await createCarOnServer(carData, this.titleNumber);
+            this.titleNumber.updateFromServer();
             this.modelInput.value = '';
             this.colorInput.value = '#ff0000';
-
         });
     }
 }
