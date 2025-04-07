@@ -34,7 +34,6 @@ h1 {
 button {
     border-radius: 8px;
     border: 1px solid transparent;
-    padding: 0.6em 1.2em;
     font-size: 1em;
     font-weight: 500;
     font-family: inherit;
@@ -92,11 +91,16 @@ span {
     width: 4rem;
 }
 .wrapper_car {
-    display: flex;
-    justify-content: space-between;
     border-bottom: 2px dashed;
+    position: relative;
 }
 .flag_image {
     width: 2rem;
     padding-right: 1rem;
+    position: absolute;
+    right: 50px;
+}
+svg {
+    display: inline-block;
+    width: 90px;
 }
