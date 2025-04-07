@@ -13,7 +13,7 @@ export function animate({ timing, draw, duration, onComplete }: {
         if (timeFraction > 1) timeFraction = 1;
         let progress = timing(timeFraction);
 
-        draw(progress); 
+        draw(progress);
 
         if (timeFraction < 1) {
             requestId = requestAnimationFrame(animateFrame);
@@ -24,8 +24,6 @@ export function animate({ timing, draw, duration, onComplete }: {
             }
         }
     });
-
-    // Возвращаем объект с функцией отмены
     return {
         cancel: () => {
             cancelAnimationFrame(requestId);

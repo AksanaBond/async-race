@@ -4,6 +4,9 @@ import flag from '../../assets/flag.svg';
 import { deleteCarFromServer } from '../Api/deleteCar.ts';
 import { CreateTitle } from './createTitle.ts';
 import { animate } from './animation.ts';
+import { startEngine } from '../Api/startEngine.ts';
+import { stopEngine } from '../Api/stopEngine.ts';
+import { driveEngine } from '../Api/driveEngine.ts';
 
 export function createCarComponent(name: string, color: string, id: number, createTitle: CreateTitle): void {
     function createComponentCar(): HTMLDivElement {
@@ -90,20 +93,18 @@ export function createCarComponent(name: string, color: string, id: number, crea
                 console.error(`UI: Failed to delete car ${id}:`, error);
             }
         });
-        startButton.addEventListener('click', () => {
-            const containerWidth = trace.clientWidth;
-            console.log(containerWidth);
-            console.log('Inspecting car element:', car);
-            console.log('car instanceof Element:', car instanceof Element);
-            const elementWidth = 90; //car.offsetWidth;
-            console.log(elementWidth);
-            const initialOffsetLeft = 0; //car.offsetLeft;
-            const distance = containerWidth - elementWidth - initialOffsetLeft;
-            console.log(distance);
-            let durationMs: number = 7000;
-
+        startButton.addEventListener('click', async () => {
             startButton.disabled = true;
             stopButton.disabled = false;
+                let durationMs: number = await startEngine(id);
+                console.log(`Car ${id} engine started. Duration: ${durationMs.toFixed(0)}ms`);
+
+            const containerWidth = trace.clientWidth;
+            const elementWidth = 90;
+            const initialOffsetLeft = 0;
+            const distance = containerWidth - elementWidth - initialOffsetLeft;
+            console.log(distance);
+
             currentAnimationControl = animate({
                 duration: durationMs,
                 timing: (timeFraction) => timeFraction,
@@ -113,13 +114,35 @@ export function createCarComponent(name: string, color: string, id: number, crea
                 },
                 onComplete: () => {
                     console.log(`Animation completed for car ${id}`);
-                    stopButton.disabled = false; // Нельзя остановить завершенную
-                    currentAnimationControl = null; // Сбрасываем контроллер
-                    // Возможно, нужно обновить состояние кнопки Start, если разрешен рестарт
+                    currentAnimationControl = null;
                 },
             });
+            const driveResponse = await driveEngine(id);
+           if (driveResponse.status === 500) {
+            currentAnimationControl.cancel();
+                currentAnimationControl = null;
+           }
+        });
+
+
+        stopButton.addEventListener('click', async() => {
+            if (currentAnimationControl) {
+                currentAnimationControl.cancel();
+                currentAnimationControl = null;
+            }
+            car.style.transition = 'none';
+            car.style.transform = 'translateX(0px)';
+            startButton.disabled = false;
+            stopButton.disabled = true;
+            try {
+                await stopEngine(id);
+                console.log(`Engine stopped on server for car ${id} by user.`);
+            } catch(error) {
+                console.error(`Failed to stop engine on server for car ${id}:`, error);
+            }
         });
     }
+
 
     function createCar(): HTMLElement {
         const svgCode = `${car}`;

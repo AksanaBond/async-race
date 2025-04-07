@@ -3,11 +3,11 @@ import { urlGetCars } from '../../utils/types';
 
 export async function getCarsData(page: number): Promise<Car[]> {
   try {
-    const res = await fetch(urlGetCars + `?_page=${page}&_limit=7`);
-    if (!res.ok) {
-      throw new Error (`HTTP error! status: ${res.status}`);
+    const response = await fetch(urlGetCars + `?_page=${page}&_limit=7`);
+    if (!response.ok) {
+      throw new Error (`HTTP error! status: ${response.status}`);
     }
-    const data: Car[] = await res.json();
+    const data: Car[] = await response.json();
     console.log(data);
     return data;
   }catch (error) {
