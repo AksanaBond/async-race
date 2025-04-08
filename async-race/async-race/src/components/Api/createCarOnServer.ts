@@ -3,8 +3,9 @@ import { Car } from '../../utils/types';
 import { urlGetCars } from '../../utils/types';
 import { CreateTitle } from '../garage/createTitle';
 import { createCarComponent } from '../garage/garage';
+import { CreateUpdateCar } from '../garage/updateCar';
 
-export async function createCarOnServer(data: CarData, createTitle: CreateTitle): Promise<Car> {
+export async function createCarOnServer(data: CarData, createTitle: CreateTitle, updateCar: CreateUpdateCar): Promise<Car> {
     console.log('Sending data via API function:', data);
 
     try {
@@ -19,7 +20,7 @@ export async function createCarOnServer(data: CarData, createTitle: CreateTitle)
         if (response.ok) {
             const createdCar: Car = await response.json();
             console.log('API: Car created successfully:', createdCar);
-            createCarComponent(data.name, data.color, createdCar.id, createTitle);
+            createCarComponent(data.name, data.color, createdCar.id, createTitle, updateCar);
 
             return createdCar;
         } else {
@@ -28,9 +29,7 @@ export async function createCarOnServer(data: CarData, createTitle: CreateTitle)
             throw new Error(`Server error: ${response.status} ${response.statusText}. ${errorText}`);
         }
     } catch (error) {
-        // Ошибка сети или другая ошибка при выполнении fetch ИЛИ ошибка парсинга JSON
         console.error('API: Error sending data or processing response:', error);
-        // Перебрасываем ошибку или создаем новую, чтобы вызывающий код знал о проблеме
         if (error instanceof Error) {
             throw new Error(`Network or processing error: ${error.message}`);
         } else {

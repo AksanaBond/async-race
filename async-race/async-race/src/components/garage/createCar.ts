@@ -1,12 +1,13 @@
 import { elementCreate } from '../../utils/createElement';
 import { createCarOnServer } from '../Api/createCarOnServer';
 import { CreateTitle } from './createTitle';
+import { CreateUpdateCar } from './updateCar';
 export class CreateCar {
     private modelInput: HTMLInputElement;
     private colorInput: HTMLInputElement;
     private submitButton: HTMLButtonElement;
     private wrapper: HTMLDivElement;
-    constructor(private titleNumber: CreateTitle) {
+    constructor(private titleNumber: CreateTitle, private updateCar: CreateUpdateCar) {
         this.wrapper = this.createWrapper();
         this.modelInput = this.createCarModel();
         this.colorInput = this.createCarColor();
@@ -54,7 +55,7 @@ export class CreateCar {
                 color: carColor,
             };
 
-            await createCarOnServer(carData, this.titleNumber);
+            await createCarOnServer(carData, this.titleNumber, this.updateCar);
             this.titleNumber.updateFromServer();
             this.modelInput.value = '';
             this.colorInput.value = '#ff0000';

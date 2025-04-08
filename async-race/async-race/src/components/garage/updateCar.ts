@@ -1,10 +1,18 @@
 import { elementCreate } from '../../utils/createElement';
+import { CarData } from '../../utils/types';
+import { changeCar } from '../Api/changeCar';
 export class CreateUpdateCar {
+    inputModel: HTMLInputElement;
+    inputColor: HTMLInputElement;
+    button: HTMLButtonElement;
     constructor() {
-
+        this.inputModel = this.updateCarModel();
+        this.inputColor = this.updateCarColor();
+        this.button = this.updateCarsubmit();
     }
     render() {
         this.appearWrapper();
+        this.submit();
     }
     public createWrapper(): HTMLDivElement {
         return elementCreate('div', {
@@ -32,8 +40,25 @@ export class CreateUpdateCar {
     public appearWrapper(): void {
         const wrapper = this.createWrapper();
         document.body.appendChild(wrapper);
-        wrapper.appendChild(this.updateCarModel());
-        wrapper.appendChild(this.updateCarColor());
-        wrapper.appendChild(this.updateCarsubmit());
+        wrapper.appendChild(this.inputModel);
+        wrapper.appendChild(this.inputColor);
+        wrapper.appendChild(this.button);
+        this.inputModel.disabled = true;
+        this.inputColor.disabled = true;
+        this.button.disabled = true;
+    }
+    submit() {
+        this.button.addEventListener('click', async () => {
+            const model = this.inputModel.value;
+            const color = this.inputColor.value;
+            const attributeValue = this.inputModel.getAttribute('data-id')!;
+            const id = parseInt(attributeValue, 10);
+            const dataCar: CarData = {
+                name: model,
+                color: color,
+            };
+            await changeCar(dataCar, id);
+            
+        });
     }
 }

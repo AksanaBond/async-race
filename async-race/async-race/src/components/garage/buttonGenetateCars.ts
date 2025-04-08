@@ -2,8 +2,9 @@ import { elementCreate } from '../../utils/createElement';
 import { generateRandomColor, generateRandomName } from '../../utils/randomGenerator';
 import { createCarOnServer } from '../Api/createCarOnServer';
 import { CreateTitle } from './createTitle';
+import { CreateUpdateCar } from './updateCar';
 export class ButtonGenerate {
-    constructor(private titleNumber: CreateTitle) {}
+    constructor(private titleNumber: CreateTitle, private updateCard: CreateUpdateCar) {}
     render() {
         this.createButtonGenerate();
     }
@@ -19,7 +20,7 @@ export class ButtonGenerate {
                 const name = generateRandomName();
                 const color = generateRandomColor();
                 const carData = { name, color };
-                await createCarOnServer(carData, this.titleNumber);
+                await createCarOnServer(carData, this.titleNumber, this.updateCard);
             }
             await this.titleNumber.updateFromServer();
         });

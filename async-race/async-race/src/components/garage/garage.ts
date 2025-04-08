@@ -7,8 +7,15 @@ import { animate } from './animation.ts';
 import { startEngine } from '../Api/startEngine.ts';
 import { stopEngine } from '../Api/stopEngine.ts';
 import { driveEngine } from '../Api/driveEngine.ts';
+import { CreateUpdateCar } from './updateCar.ts';
 
-export function createCarComponent(name: string, color: string, id: number, createTitle: CreateTitle): void {
+export function createCarComponent(
+    name: string,
+    color: string,
+    id: number,
+    createTitle: CreateTitle,
+    updateCar: CreateUpdateCar
+): void {
     function createComponentCar(): HTMLDivElement {
         return elementCreate('div', {
             classNames: ['car_component'],
@@ -62,7 +69,7 @@ export function createCarComponent(name: string, color: string, id: number, crea
         const carComponent = createComponentCar();
         const removeButton = createButtonRemove();
         const selectButton = createButtonSelect();
-        const name = createNameCar();
+        const model = createNameCar();
         const startButton = createButtonStart();
         const stopButton = createButtonStop();
         stopButton.disabled = true;
@@ -73,7 +80,7 @@ export function createCarComponent(name: string, color: string, id: number, crea
         carComponent.appendChild(wrapper);
         wrapper.appendChild(selectButton);
         wrapper.appendChild(removeButton);
-        wrapper.appendChild(name);
+        wrapper.appendChild(model);
         wrapper.appendChild(startButton);
         wrapper.appendChild(stopButton);
         const car = createCar();
@@ -96,8 +103,8 @@ export function createCarComponent(name: string, color: string, id: number, crea
         startButton.addEventListener('click', async () => {
             startButton.disabled = true;
             stopButton.disabled = false;
-                let durationMs: number = await startEngine(id);
-                console.log(`Car ${id} engine started. Duration: ${durationMs.toFixed(0)}ms`);
+            let durationMs: number = await startEngine(id);
+            console.log(`Car ${id} engine started. Duration: ${durationMs.toFixed(0)}ms`);
 
             const containerWidth = trace.clientWidth;
             const elementWidth = 90;
@@ -118,14 +125,13 @@ export function createCarComponent(name: string, color: string, id: number, crea
                 },
             });
             const driveResponse = await driveEngine(id);
-           if (driveResponse.status === 500) {
-            currentAnimationControl.cancel();
+            if (driveResponse.status === 500) {
+                currentAnimationControl.cancel();
                 currentAnimationControl = null;
-           }
+            }
         });
 
-
-        stopButton.addEventListener('click', async() => {
+        stopButton.addEventListener('click', async () => {
             if (currentAnimationControl) {
                 currentAnimationControl.cancel();
                 currentAnimationControl = null;
@@ -137,12 +143,21 @@ export function createCarComponent(name: string, color: string, id: number, crea
             try {
                 await stopEngine(id);
                 console.log(`Engine stopped on server for car ${id} by user.`);
-            } catch(error) {
+            } catch (error) {
                 console.error(`Failed to stop engine on server for car ${id}:`, error);
             }
         });
-    }
+        selectButton.addEventListener('click', () => {
+            console.log('click select')
+            updateCar.inputModel.disabled = false;
+            updateCar.inputColor.disabled = false;
+            updateCar.button.disabled = false;
+            updateCar.inputModel.focus;
+            updateCar.inputModel.value = `${name}`;
+            updateCar.inputModel.setAttribute('data-id', `${id}`)
 
+        });
+    }
 
     function createCar(): HTMLElement {
         const svgCode = `${car}`;
