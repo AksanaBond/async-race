@@ -104,3 +104,18 @@ svg {
     display: inline-block;
     width: 90px;
 }
+.winner {
+    position: fixed;
+    line-height: 1.5;
+    font-weight: 400;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    margin: auto auto;
+    width: 250px;
+    height: 35px;
+    text-align: center;
+    color:red;
+    background-color: aliceblue;
+}

@@ -9,17 +9,58 @@ import { stopEngine } from '../Api/stopEngine.ts';
 import { driveEngine } from '../Api/driveEngine.ts';
 import { CreateUpdateCar } from './updateCar.ts';
 
+export interface CarCommands {
+    go: (onFinish?: (id: number, name: string) => void) => Promise<void>;
+    stop: () => Promise<void>;
+}
+
+export class Garage {
+    cars: Record<number, CarCommands> = {};
+
+    registerCar(id: number, car: CarCommands): void {
+        this.cars[id] = car;
+    }
+
+    clearCars(): void {
+        this.cars = {};
+    }
+
+    removeCar(id: number): void {
+        delete this.cars[id];
+    }
+
+    async startRace(setWinner: (id: number, name: string) => void): Promise<void> {
+        const commands = Object.values(this.cars);
+        await Promise.all(commands.map((x) => x.stop()));
+        let hasWinner = false;
+        const onFinish = (carId: number, carName: string) => {
+            if (!hasWinner) {
+                hasWinner = true;
+                setWinner(carId, carName);
+            }
+        };
+        await Promise.all(commands.map((x) => x.go(onFinish)));
+    }
+
+    async resetRace(): Promise<void> {
+        const commands = Object.values(this.cars);
+        await Promise.all(commands.map((x) => x.stop()));
+    }
+}
+
+export const garage = new Garage();
+
 export function createCarComponent(
     name: string,
     color: string,
     id: number,
     createTitle: CreateTitle,
     updateCar: CreateUpdateCar
-): void {
+): CarCommands {
     function createComponentCar(): HTMLDivElement {
         return elementCreate('div', {
             classNames: ['car_component'],
-            attributes: { 'data-component-id': `${id}` }
+            attributes: { 'data-component-id': `${id}` },
         });
     }
     function createWrapper(): HTMLDivElement {
@@ -65,7 +106,7 @@ export function createCarComponent(
         });
     }
 
-    function appearWrapper(): void {
+    function appearWrapper(): CarCommands {
         const wrapper = createWrapper();
         const carComponent = createComponentCar();
         const removeButton = createButtonRemove();
@@ -96,12 +137,14 @@ export function createCarComponent(
                 await deleteCarFromServer(id);
                 console.log(`UI: Car ${id} deleted successfully via API function.`);
                 carComponent.remove();
+                garage.clearCars();
                 await createTitle.updateFromServer();
             } catch (error) {
                 console.error(`UI: Failed to delete car ${id}:`, error);
             }
         });
-        startButton.addEventListener('click', async () => {
+
+        const go = async (onFinish?: (carId: number, carName: string) => void) => {
             startButton.disabled = true;
             stopButton.disabled = false;
             let durationMs: number = await startEngine(id);
@@ -121,6 +164,7 @@ export function createCarComponent(
                     car.style.transform = `translateX(${currentX}px)`;
                 },
                 onComplete: () => {
+                    onFinish?.(id, name);
                     console.log(`Animation completed for car ${id}`);
                     currentAnimationControl = null;
                 },
@@ -130,9 +174,9 @@ export function createCarComponent(
                 currentAnimationControl.cancel();
                 currentAnimationControl = null;
             }
-        });
+        };
 
-        stopButton.addEventListener('click', async () => {
+        const stop = async () => {
             if (currentAnimationControl) {
                 currentAnimationControl.cancel();
                 currentAnimationControl = null;
@@ -147,17 +191,26 @@ export function createCarComponent(
             } catch (error) {
                 console.error(`Failed to stop engine on server for car ${id}:`, error);
             }
+        };
+
+        startButton.addEventListener('click', async () => {
+            await go();
+        });
+
+        stopButton.addEventListener('click', async () => {
+            await stop();
         });
         selectButton.addEventListener('click', () => {
-            console.log('click select')
+            console.log('click select');
             updateCar.inputModel.disabled = false;
             updateCar.inputColor.disabled = false;
             updateCar.button.disabled = false;
             updateCar.inputModel.focus;
             updateCar.inputModel.value = `${name}`;
             updateCar.inputModel.setAttribute('data-id', `${id}`);
-
         });
+
+        return { go, stop };
     }
 
     function createCar(): HTMLElement {
@@ -187,5 +240,8 @@ export function createCarComponent(
             classNames: ['wrapper_car'],
         });
     }
-    appearWrapper();
+
+    const commands = appearWrapper();
+    garage.registerCar(id, commands);
+    return commands;
 }
