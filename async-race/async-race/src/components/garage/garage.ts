@@ -19,6 +19,7 @@ export function createCarComponent(
     function createComponentCar(): HTMLDivElement {
         return elementCreate('div', {
             classNames: ['car_component'],
+            attributes: { 'data-component-id': `${id}` }
         });
     }
     function createWrapper(): HTMLDivElement {
@@ -154,7 +155,7 @@ export function createCarComponent(
             updateCar.button.disabled = false;
             updateCar.inputModel.focus;
             updateCar.inputModel.value = `${name}`;
-            updateCar.inputModel.setAttribute('data-id', `${id}`)
+            updateCar.inputModel.setAttribute('data-id', `${id}`);
 
         });
     }
@@ -164,6 +165,7 @@ export function createCarComponent(
         const parser = new DOMParser();
         const svgDocument = parser.parseFromString(svgCode, 'image/svg+xml');
         const svgElement = svgDocument.documentElement;
+        svgElement.classList.add('car-svg-element');
         const g = svgElement.firstElementChild;
         if (g) {
             g.setAttribute('fill', color);

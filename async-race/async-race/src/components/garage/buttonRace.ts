@@ -1,7 +1,6 @@
 import { elementCreate } from "../../utils/createElement";
 export class ButtonRace {
     constructor() {
-
     }
     render() {
         this.createButtonRace();

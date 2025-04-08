@@ -58,7 +58,26 @@ export class CreateUpdateCar {
                 color: color,
             };
             await changeCar(dataCar, id);
-            
+            const carComponentElement = document.querySelector(`.car_component[data-component-id="${id}"]`);
+            if (carComponentElement) {
+                const nameElement = carComponentElement.querySelector('.car_name');
+                if (nameElement) {
+                    nameElement.textContent = model;
+                }
+                const svgElement = carComponentElement.querySelector('.car-svg-element');
+                if (svgElement) {
+                    const gElement = svgElement.querySelector('g');
+                    if (gElement) {
+                        gElement.setAttribute('fill', color);
+                    }
+                    this.inputModel.value = '';
+                    this.inputModel.removeAttribute('data-id');
+                    this.inputColor.value = '#ff0000';
+                    this.inputModel.disabled = true;
+                    this.inputColor.disabled = true;
+                    this.button.disabled = true;
+                }
+            }
         });
     }
 }
